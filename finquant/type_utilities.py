@@ -64,12 +64,12 @@ def _check_type(
 
     if element_type is not None:
         if isinstance(arg_values, pd.DataFrame) and not all(
-            arg_values.dtypes == element_type
+            arg_values.dtypes.map(lambda d: np.issubdtype(d, element_type))
         ):
             validation_failed = True
 
         if isinstance(arg_values, np.ndarray):
-            if arg_values.ndim == 2 and not arg_values.dtype == element_type:
+            if arg_values.ndim == 2 and not np.issubdtype(arg_values.dtype, element_type):
                 validation_failed = True
             elif arg_values.ndim == 1 and not all(
                 isinstance(val, element_type) for val in arg_values
