@@ -187,13 +187,13 @@ def value_at_risk(
     :type conf_level: :py:data:`~.finquant.data_types.FLOAT`, default: 0.95
 
     :rtype: :py:data:`~.finquant.data_types.FLOAT`
-    :return: Value at Risk (VaR) of the investment: ``investment*(mu-sigma*norm.ppf(1-conf_level))``
+    :return: Value at Risk (VaR) of the investment: ``investment*(sigma*norm.ppf(conf_level)-mu)``
     """
     # Type validations:
     type_validation(investment=investment, mu=mu, sigma=sigma, conf_level=conf_level)
     if conf_level >= 1 or conf_level <= 0:
         raise ValueError("confidence level is expected to be between 0 and 1.")
-    res_value_at_risk: FLOAT = investment * (mu - sigma * norm.ppf(1 - conf_level))
+    res_value_at_risk: FLOAT = investment * (sigma * norm.ppf(conf_level) - mu)
     return res_value_at_risk
 
 
